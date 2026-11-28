@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#efe9df"/>
+  <defs>
+    <pattern id="heritage" width="160" height="160" patternUnits="userSpaceOnUse">
+      <path d="M80 24 C106 24, 122 50, 108 78 C96 102, 80 124, 80 136 C80 124, 64 102, 52 78 C38 50, 54 24, 80 24 Z" fill="#9a5c49" opacity="0.28" stroke="#6c3b2c" stroke-width="1.4"/>
+      <circle cx="80" cy="64" r="14" fill="none" stroke="#6c3b2c" stroke-width="1.4"/>
+      <circle cx="80" cy="64" r="5" fill="#6c3b2c"/>
+      <circle cx="24" cy="24" r="6" fill="#3c4c63" opacity="0.5"/>
+      <circle cx="136" cy="24" r="6" fill="#3c4c63" opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#heritage)"/>
+  <text x="32" y="568" font-family="Georgia, serif" font-size="14" fill="#4f483e">Slot · Heritage Floral swatch (4:3)</text>
+</svg>

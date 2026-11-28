@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#ede8de"/>
+  <defs>
+    <pattern id="weave" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 8h16M8 0v16" stroke="#d5cec0" stroke-width="0.7" opacity="0.6"/>
+    </pattern>
+    <pattern id="motif" width="160" height="160" patternUnits="userSpaceOnUse">
+      <circle cx="80" cy="80" r="46" fill="none" stroke="#3c4c63" stroke-width="1.4" opacity="0.7"/>
+      <path d="M80 20 C98 50, 110 62, 140 80 C110 98, 98 110, 80 140 C62 110, 50 98, 20 80 C50 62, 62 50, 80 20 Z" fill="#9a6b52" opacity="0.22" stroke="#5a3e2e" stroke-width="1.2"/>
+      <circle cx="80" cy="80" r="10" fill="#3c4c63" opacity="0.75"/>
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#7c8a6b" stroke-width="1.2"/>
+      <circle cx="160" cy="0" r="18" fill="none" stroke="#7c8a6b" stroke-width="1.2"/>
+      <circle cx="0" cy="160" r="18" fill="none" stroke="#7c8a6b" stroke-width="1.2"/>
+      <circle cx="160" cy="160" r="18" fill="none" stroke="#7c8a6b" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#weave)"/>
+  <rect x="48" y="48" width="704" height="504" fill="url(#motif)" stroke="#b8afa0" stroke-width="1"/>
+  <text x="64" y="532" font-family="Georgia, serif" font-size="14" fill="#5a5248">Slot 01 · Hero textile print photograph (4:3, min 1200×900)</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <rect width="640" height="800" fill="#ebe5d9"/>
+  <rect x="48" y="48" width="544" height="704" fill="#f6f2ea" stroke="#c8bfb0" stroke-width="1.2"/>
+  <line x1="96" y1="160" x2="544" y2="160" stroke="#d4ccc0" stroke-width="1"/>
+  <line x1="96" y1="320" x2="544" y2="320" stroke="#d4ccc0" stroke-width="1"/>
+  <line x1="96" y1="480" x2="544" y2="480" stroke="#d4ccc0" stroke-width="1"/>
+  <line x1="96" y1="640" x2="544" y2="640" stroke="#d4ccc0" stroke-width="1"/>
+  <rect x="120" y="200" width="160" height="220" fill="#3c4c63" opacity="0.16" stroke="#3c4c63" stroke-width="1.2"/>
+  <rect x="320" y="240" width="180" height="240" fill="#9a6b52" opacity="0.18" stroke="#7a4e37" stroke-width="1.2"/>
+  <circle cx="240" cy="540" r="54" fill="none" stroke="#5b6e4d" stroke-width="1.6"/>
+  <text x="96" y="716" font-family="Georgia, serif" font-size="14" fill="#5a5248">Slot · Custom strike-off &amp; CAD studio (4:5)</text>
+</svg>
