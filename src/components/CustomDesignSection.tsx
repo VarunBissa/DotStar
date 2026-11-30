@@ -1,4 +1,4 @@
-import { CUSTOM_STEPS } from "@/data/catalog";
+import { CUSTOM_STEPS, withBasePath } from "@/data/catalog";
 
 export function CustomDesignSection() {
   return (
@@ -12,7 +12,7 @@ export function CustomDesignSection() {
           <figure className="stock custom-visual">
             <div className="custom-frame">
               <img
-                src="/images/slots/custom-atelier.svg"
+                src={withBasePath("/images/slots/custom-atelier.svg")}
                 alt="Custom textile pattern separation and strike-off studio layout"
                 width={640}
                 height={800}

@@ -1,3 +1,5 @@
+import { withBasePath } from "@/data/catalog";
+
 export function Hero() {
   return (
     <section id="top" className="hero-section">
@@ -35,7 +37,7 @@ export function Hero() {
           <figure className="stock hero-mat">
             <div className="hero-frame proof-marks">
               <img
-                src="/images/slots/hero-print-mat.svg"
+                src={withBasePath("/images/slots/hero-print-mat.svg")}
                 alt="Matted textile print swatch showing botanical and geometric repeat work"
                 width={800}
                 height={600}

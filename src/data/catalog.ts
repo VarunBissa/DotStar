@@ -7,6 +7,11 @@ export interface ColorwayOption {
   filterCss: string;
 }
 
+export function withBasePath(path: string): string {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  return `${basePath}${path}`;
+}
+
 export interface PrintCollection {
   id: string;
   name: string;
@@ -53,7 +58,7 @@ export const PRINT_COLLECTIONS: PrintCollection[] = [
     moq: "100 m per colorway",
     summary:
       "Large-scale foliage, coastal flora, and hand-drawn botanicals engineered for resortwear, shirting, and warm-weather dresses.",
-    image: "/images/slots/swatch-botanical.svg",
+    image: withBasePath("/images/slots/swatch-botanical.svg"),
     imageAlt: "Botanical textile print swatch placeholder with sage and umber foliage repeat",
     colorways: [
       {
@@ -93,7 +98,7 @@ export const PRINT_COLLECTIONS: PrintCollection[] = [
     moq: "150 m per colorway",
     summary:
       "Precision-registered architectural stripes, ikat-inspired weaves, and crisp micro-geometrics for structured shirting and home textiles.",
-    image: "/images/slots/swatch-geometric.svg",
+    image: withBasePath("/images/slots/swatch-geometric.svg"),
     imageAlt: "Geometric ikat textile print swatch placeholder in slate blue and warm linen",
     colorways: [
       {
@@ -133,7 +138,7 @@ export const PRINT_COLLECTIONS: PrintCollection[] = [
     moq: "100 m per colorway",
     summary:
       "Archive-inspired paisleys, dense chintz borders, and hand-block textures adapted for high-clarity export screen runs.",
-    image: "/images/slots/swatch-heritage.svg",
+    image: withBasePath("/images/slots/swatch-heritage.svg"),
     imageAlt: "Heritage floral textile print swatch placeholder in terracotta and umber",
     colorways: [
       {
@@ -173,7 +178,7 @@ export const PRINT_COLLECTIONS: PrintCollection[] = [
     moq: "80 m per colorway",
     summary:
       "Painterly brush studies, tonal washes, and placement prints calibrated for tonal depth and soft hand-feel after wash.",
-    image: "/images/slots/swatch-abstract.svg",
+    image: withBasePath("/images/slots/swatch-abstract.svg"),
     imageAlt: "Contemporary abstract textile print swatch placeholder in ochre and charcoal",
     colorways: [
       {
