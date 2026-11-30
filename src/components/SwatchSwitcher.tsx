@@ -4,15 +4,27 @@ import { useState, type KeyboardEvent } from "react";
 import { PRINT_COLLECTIONS, type PrintCollection } from "@/data/catalog";
 
 interface SwatchSwitcherProps {
-  onSelectCollection: (collectionName: string) => void;
+  onSelectCollection: (collectionName: string, colorwayLabel?: string) => void;
 }
+
+type PreviewMode = "actual" | "loupe" | "tile";
 
 export function SwatchSwitcher({ onSelectCollection }: SwatchSwitcherProps) {
   const [activeId, setActiveId] = useState<string>(PRINT_COLLECTIONS[0].id);
+  const [colorwayByCollection, setColorwayByCollection] = useState<
+    Record<string, string>
+  >({});
+  const [previewMode, setPreviewMode] = useState<PreviewMode>("actual");
 
   const activeIndex = PRINT_COLLECTIONS.findIndex((item) => item.id === activeId);
   const active: PrintCollection =
     PRINT_COLLECTIONS[activeIndex >= 0 ? activeIndex : 0];
+
+  const activeColorwayId =
+    colorwayByCollection[active.id] || active.colorways[0].id;
+  const activeColorway =
+    active.colorways.find((c) => c.id === activeColorwayId) ||
+    active.colorways[0];
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (event.key === "ArrowRight") {
@@ -41,7 +53,7 @@ export function SwatchSwitcher({ onSelectCollection }: SwatchSwitcherProps) {
             Wholesale print collections
           </h2>
           <p className="lead section-head-lead">
-            Select a swatch strip to inspect repeat geometry, print technique, and base cloth pairings.
+            Select a swatch strip to inspect repeat geometry, colorway lab dips, and base cloth pairings.
           </p>
         </div>
 
@@ -79,13 +91,59 @@ export function SwatchSwitcher({ onSelectCollection }: SwatchSwitcherProps) {
           aria-labelledby={`tab-${active.id}`}
           className="stock swatch-stage"
         >
-          <div className="swatch-preview">
-            <img
-              src={active.image}
-              alt={active.imageAlt}
-              width={800}
-              height={600}
-            />
+          <div className="swatch-stage-visual">
+            <div className="swatch-preview proof-marks">
+              {previewMode === "tile" ? (
+                <div
+                  className="swatch-tile-grid"
+                  style={{
+                    backgroundImage: `url(${active.image})`,
+                    filter: activeColorway.filterCss,
+                  }}
+                  role="img"
+                  aria-label={`${active.imageAlt} — tiled repeat view`}
+                />
+              ) : (
+                <img
+                  src={active.image}
+                  alt={active.imageAlt}
+                  width={800}
+                  height={600}
+                  className={previewMode === "loupe" ? "is-loupe" : ""}
+                  style={{ filter: activeColorway.filterCss }}
+                />
+              )}
+              <span className="swatch-tcx-tag pencilled">
+                {activeColorway.tcx}
+              </span>
+            </div>
+
+            <div className="swatch-toolbar">
+              <div className="swatch-scale-bar" aria-hidden="true">
+                <span className="scale-rule" />
+                <span className="pencilled">10 cm repeat ref</span>
+              </div>
+
+              <div className="swatch-mode-group" role="group" aria-label="Preview scale">
+                {(
+                  [
+                    { id: "actual", label: "1× Proof" },
+                    { id: "loupe", label: "2× Loupe" },
+                    { id: "tile", label: "Repeat Tile" },
+                  ] as const
+                ).map((mode) => (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    className="mode-chip"
+                    aria-pressed={previewMode === mode.id}
+                    onClick={() => setPreviewMode(mode.id)}
+                  >
+                    {mode.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="swatch-details">
@@ -95,6 +153,40 @@ export function SwatchSwitcher({ onSelectCollection }: SwatchSwitcherProps) {
             </div>
 
             <p>{active.summary}</p>
+
+            <div className="colorway-block">
+              <span className="meta">
+                Colorway: <strong style={{ color: "var(--color-ink)", fontWeight: 400 }}>{activeColorway.name}</strong>
+              </span>
+              <div className="colorway-chips" role="group" aria-label="Select colorway">
+                {active.colorways.map((cw) => {
+                  const isCurrent = cw.id === activeColorway.id;
+                  return (
+                    <button
+                      key={cw.id}
+                      type="button"
+                      className="colorway-chip"
+                      aria-pressed={isCurrent}
+                      onClick={() =>
+                        setColorwayByCollection((prev) => ({
+                          ...prev,
+                          [active.id]: cw.id,
+                        }))
+                      }
+                    >
+                      <span
+                        className="colorway-dot"
+                        style={{
+                          background: `linear-gradient(135deg, ${cw.hex} 50%, ${cw.accentHex} 50%)`,
+                        }}
+                        aria-hidden="true"
+                      />
+                      <span>{cw.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
             <dl className="spec-list ruled">
               <div className="spec-row">
@@ -119,7 +211,12 @@ export function SwatchSwitcher({ onSelectCollection }: SwatchSwitcherProps) {
               <a
                 href="#quote"
                 className="btn"
-                onClick={() => onSelectCollection(active.name)}
+                onClick={() =>
+                  onSelectCollection(
+                    active.name,
+                    `${activeColorway.name} (${activeColorway.tcx})`
+                  )
+                }
               >
                 Inquire about {active.name}
               </a>

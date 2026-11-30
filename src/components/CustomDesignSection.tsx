@@ -41,6 +41,9 @@ export function CustomDesignSection() {
                     <p className="meta" style={{ marginTop: "var(--space-xs)" }}>
                       {item.detail}
                     </p>
+                    <p className="pencilled step-deliverable">
+                      {item.deliverable}
+                    </p>
                   </div>
                 </li>
               ))}

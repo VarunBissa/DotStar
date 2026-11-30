@@ -9,6 +9,7 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: clip;
+  scroll-behavior: smooth;
   background-color: var(--color-paper);
   color: var(--color-ink-2);
   font-family: var(--font-body);

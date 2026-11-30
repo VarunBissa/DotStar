@@ -9,11 +9,27 @@ import { CustomDesignSection } from "@/components/CustomDesignSection";
 import { FabricSpecTable } from "@/components/FabricSpecTable";
 import { QuoteInquiryCard } from "@/components/QuoteInquiryCard";
 import { Footer } from "@/components/Footer";
+import type { FabricSpec } from "@/data/catalog";
 
 export default function HomePage() {
   const [selectedCollection, setSelectedCollection] = useState<string | undefined>(
     undefined
   );
+  const [selectedColorway, setSelectedColorway] = useState<string | undefined>(
+    undefined
+  );
+  const [selectedFabric, setSelectedFabric] = useState<string | undefined>(
+    undefined
+  );
+
+  function handleSelectCollection(collectionName: string, colorwayLabel?: string) {
+    setSelectedCollection(collectionName);
+    setSelectedColorway(colorwayLabel);
+  }
+
+  function handleSelectFabric(fabric: FabricSpec) {
+    setSelectedFabric(fabric.name);
+  }
 
   return (
     <>
@@ -21,10 +37,17 @@ export default function HomePage() {
       <main>
         <Hero />
         <HeritageStatement />
-        <SwatchSwitcher onSelectCollection={setSelectedCollection} />
+        <SwatchSwitcher onSelectCollection={handleSelectCollection} />
         <CustomDesignSection />
-        <FabricSpecTable />
-        <QuoteInquiryCard selectedCollection={selectedCollection} />
+        <FabricSpecTable
+          selectedFabric={selectedFabric}
+          onSelectFabric={handleSelectFabric}
+        />
+        <QuoteInquiryCard
+          selectedCollection={selectedCollection}
+          selectedColorway={selectedColorway}
+          selectedFabric={selectedFabric}
+        />
       </main>
       <Footer />
     </>
