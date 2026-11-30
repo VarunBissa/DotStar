@@ -38,3 +38,10 @@ Branch: `main` · Base Commit: `91a9718`
 - Set displayed export email to `Info.dotstarsupport@gmail.com` in `src/components/QuoteInquiryCard.tsx`, `src/components/Footer.tsx`, and local `.env.local` (ignored by `.gitignore`).
 
 > **Note**: To enable live Gmail SMTP delivery from `.env.local`, set `SMTP_PASS` to a 16-character Google App Password for `Info.dotstarsupport@gmail.com` (Google Account → Security → 2-Step Verification → App passwords).
+
+## 7. GitHub Pages Static Export & Deployment (`29deba6`)
+- **Static Export Config** (`next.config.ts`): Added `output: "export"` and `NEXT_PUBLIC_BASE_PATH` support so `next build` outputs a static `./out` directory for `/DotStar`.
+- **Asset Base-Path Helper** (`src/data/catalog.ts`, `src/components/Hero.tsx`, `src/components/CustomDesignSection.tsx`): Added `withBasePath()` so SVG/image slot paths resolve both locally (`/`) and on GitHub Pages (`/DotStar`).
+- **GitHub Actions Workflow** (`.github/workflows/deploy.yml`): Added automated build and deploy to GitHub Pages on push to `main` (with `NEXT_PUBLIC_BASE_PATH=/DotStar`).
+
+> **Important (API Route Compatibility)**: `output: "export"` for GitHub Pages only supports static sites and cannot run Next.js server routes like `src/app/api/inquiry/route.ts` (nor `nodemailer` in browser bundles). To use the `/api/inquiry` email endpoint, deploy on **Vercel** (without `output: "export"`), or switch `QuoteInquiryCard.tsx` to a client-side form service (e.g. Formspree / Web3Forms) and remove `src/app/api/inquiry/route.ts` for pure GitHub Pages hosting.
